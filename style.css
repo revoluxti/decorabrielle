@@ -1,0 +1,415 @@
+/*
+    ================================================================================
+    VARIÁVEIS DE COR
+    Define variáveis CSS globais para cores, facilitando a manutenção e padronização.
+    ================================================================================
+*/
+:root {
+    --primary-color: #ff69b4; /* Cor Rosa forte (Usada para botões, títulos e destaques) */
+    --secondary-color: #4b0082; /* Cor Roxo escuro (Usada para fundo do rodapé e alguns títulos) */
+    --text-color: #333; /* Cor do texto principal (Cinza escuro para melhor legibilidade) */
+    --white-color: #fff; /* Cor Branca */
+    --light-bg: #f9f9f9; /* Cor de fundo para seções secundárias ou cards leves */
+
+
+    /* Cores atuais e de destaque (Mantenha as suas cores aqui) */
+   /* --primary-color: #FF69B4; /* Rosa/Pink (Botões CTA) */
+    /*--secondary-color: #E03B8A; /* Rosa escuro (Hover dos botões) */
+    /*--background-light: #F8F8FF; /* Fundo claro (Header) */
+    
+    /* NOVO: Cores sugeridas para dar profundidade e seriedade */
+    /*--accent-purple: #6A0DAD;  Roxo Profundo (Box Shadow de destaque) */
+    /* --text-color: #333333; Cor padrão do texto (para mais seriedade) */
+    
+    /* NOVO: Cor de sombra base (Para os cards) 
+    --card-shadow-color: rgba(0, 0, 0, 0.1); */
+    /* NOVO: Cor de sombra no hover (Para o zoom/destaque) */
+    /*--hover-shadow-color: rgba(106, 13, 173, 0.4);  (Usando o --accent-purple com transparência) */
+}
+
+/* AQUI VOCÊ PODE MUDAR O GRADIENTE PRINCIPAL PARA DAR MAIS SERIEDADE.
+   Exemplo de um gradiente mais escuro para o background:
+   background: linear-gradient(135deg, #4B0082 0%, #8A2BE2 50%, #FF69B4 100%); 
+*/
+
+/*
+    ================================================================================
+    RESET BÁSICO (Universal Selector *)
+    Garante que o estilo da página seja consistente em todos os navegadores.
+    ================================================================================
+*/
+* {
+    margin: 0; /* Remove margens padrão de todos os elementos */
+    padding: 0; /* Remove paddings padrão de todos os elementos */
+    box-sizing: border-box; /* Garante que padding e border NÃO aumentem o width/height final (padrão moderno) */
+    font-family: 'Poppins', sans-serif; /* Aplica a fonte principal importada no HTML */
+}
+
+/*
+    ================================================================================
+    ESTILO DO CORPO (BODY)
+    Define as propriedades padrão da página.
+    ================================================================================
+*/
+body {
+/* Corrigido: Aqui aplicamos o background de forma que ele cubra tudo */
+background: url('assets/background.png') no-repeat center center fixed; /* Adicionado 'fixed' */
+background-size: cover; /* Garante que cubra a área inteira */
+
+color: var(--text-color); 
+line-height: 1.6;
+}
+
+/*
+    ================================================================================
+    ESTILO DO CABEÇALHO (HEADER) - Menu de Navegação
+    ================================================================================
+*/
+.header {
+    display: flex; /* Habilita o Flexbox */
+    justify-content: space-between; /* Alinha logo e menu nas extremidades */
+    align-items: center; /* Centraliza itens verticalmente */
+    padding: 1.5rem 5%; /* Espaçamento interno */
+    background: rgba(255, 255, 255, 0.699); /* Fundo branco com transparência (efeito "vidro fosco") */
+    position: sticky; /* || fixed Fixa o elemento no topo da tela (scroll fixo) */
+    width: 100%; /* Largura total */
+    top: 0; /* Posição no topo */
+    left: 0; /* Posição na esquerda */
+    z-index: 1000; /* ||100 Prioridade de empilhamento (sempre visível no topo) Garante que ele fique acima de outros elementos*/
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Sombra suave */
+}
+/* Estilo para o link que envolve a imagem e o texto da logo */
+.header .logo-link {
+    display: flex; /* Permite alinhar a imagem e o texto lado a lado */
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+/* Efeito de zoom suave na logo completa ao passar o mouse */
+.header .logo-link:hover {
+    transform: scale(1.05);
+}
+
+/* Estilo para o ícone de carrinho de compras */
+.header .icon-loja {
+    width: 48px;  /* Tamanho de exibição menor no header */
+    height: 48px; 
+    margin-left: 15px;
+    transition: opacity 0.3s;
+}
+
+.header .icon-loja:hover {
+    opacity: 0.8; /* Pequena mudança para indicar interação */
+}
+a{
+    text-decoration: none; 
+    color: inherit; /* Garante que a cor seja herdada ou definida em outro lugar */
+    cursor: pointer;
+}
+/* Estilo para o Logo (Classe .logo) */
+.logo {
+    font-size: 1.8rem; /* Tamanho da fonte */
+    font-weight: 700; /* Negrito */
+    color: var(--primary-color); /* Cor Rosa */
+    
+}
+/* Estilo para a Imagem da Logo (Classe .logo-img) */
+.logo-img {
+    height: 50px; /* Define o tamanho que a imagem terá no cabeçalho */
+    width: auto; 
+    display: block; 
+    left: 100px;
+}
+
+/* Estilo para a Lista de Links (Classe .nav-links) */
+.nav-links {
+    list-style: none; /* Remove marcadores (pontos) */
+    display: flex; /* Links em linha */
+}
+
+.nav-links li {
+    margin-left: 2rem; /* Espaçamento entre os links */
+}
+
+/* Estilo dos Links (Tag a dentro de .nav-links) */
+.nav-links a {
+    text-decoration: none; /* Remove sublinhado */
+    color: var(--text-color); /* Cor do texto */
+    font-weight: 600; /* Semi-negrito */
+    transition: color 0.3s; /* Transição suave para o efeito hover */
+}
+
+.nav-links a:hover {
+    color: var(--primary-color); /* Muda para Rosa no hover */
+}
+
+/*
+    ================================================================================
+    ESTILO DA SEÇÃO PRINCIPAL (HERO SECTION) - Classe .hero
+    ================================================================================
+*/
+.hero {
+    min-height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+    color: #333; 
+    
+    /* REMOVIDO: Removemos o background da classe .hero para que o fundo do BODY apareça */
+    background: none; /* Ou background-color: transparent; */
+    background-size: none; 
+}
+/* Estilo para a caixa de Conteúdo (Classe .hero-content) */
+.hero-content {
+    background-color: rgba(255, 255, 255, 0.185); /* Fundo semitransparente para legibilidade */
+    padding: 2rem; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    max-width: 800px; /* Garante que o conteúdo não se espalhe demais em telas largas */
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 2.5rem; 
+    margin-bottom: 1rem;
+    color: var(--secondary-color)
+
+}
+
+.hero p {
+    font-size: 1.2rem; 
+    margin-bottom: 2rem;
+    color: var(--secondary-color)
+}
+
+/*
+    ================================================================================
+    ESTILO DOS BOTÕES (CTA - Call to Action) - Classe .cta-button
+    ================================================================================
+*/
+.cta-button {
+    background-color: var(--primary-color); 
+    color: var(--white-color); 
+    padding: 0.8rem 2rem; 
+    text-decoration: none; 
+    border-radius: 5px; 
+    font-weight: 600;
+    transition: background-color 0.3s; 
+    display: inline-block; /* Garante que o botão ocupe o espaço necessário e responda a margens/centralização */
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-color); 
+}
+
+/*
+    ================================================================================
+    ESTILO GERAL DE SEÇÕES - Classe .section
+    ================================================================================
+*/
+.section {
+    padding: 5rem 5%; /* Padding vertical e lateral padrão */
+    text-align: center; /* Centraliza o conteúdo (títulos e blocos) */
+    background-color: transparent; /* GARANTE QUE O FUNDO DO BODY VAI APARECER */
+}
+
+.section h2 {
+    font-size: 2.5rem; 
+    margin-bottom: 3rem; 
+    color: var(--secondary-color); 
+}
+
+/*
+    ================================================================================
+    ESTILO DA SEÇÃO 'SOBRE NÓS' - Classes .about, .about-content
+    ================================================================================
+*/
+.about-content {
+    display: flex; /* Layout Flexbox */
+    align-items: center; /* Centraliza itens verticalmente */
+    gap: 3rem; /* Espaço entre a imagem e o texto */
+    text-align: left; /* Alinha o texto do parágrafo à esquerda */
+}
+
+.about-content img {
+    max-width: 400px; /* Define largura máxima para a imagem da Gabrielle */
+    border-radius: 10px; 
+}
+
+/*
+    ================================================================================
+    ESTILO DA SEÇÃO 'SERVIÇOS' - Classes .services-grid, .service-card
+    ================================================================================
+*/
+.services-grid {
+    display: grid; /* Layout de Grid */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colunas adaptáveis com mínimo de 300px */
+    gap: 2rem; 
+}
+
+.service-card-link {
+    text-decoration: none;
+    /*color: var(--text-color);  Garante que o texto dentro do card use a cor profissional */
+}
+.service-card {
+    background: var(--light-bg); 
+     /*background-color: var(--background-light); Geralmente branco ou muito claro */
+    padding: 2rem;
+    border-radius: 10px;
+    /* Propriedades para o ZOOM e BOX SHADOW */
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transição suave e profissional */
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    /* BOX SHADOW BASE: Sombra sutil para dar profundidade 
+    box-shadow: 0 4px 8px var(--card-shadow-color);*/
+
+    /* Efeito HOVER (ZOOM e Box Shadow de Destaque) 
+.service-card-link:hover .service-card {*/
+    /* 1. Efeito de Elevação/Zoom: Move levemente para cima e aumenta um pouco 
+    transform: translateY(-8px) scale(1.02);
+*/
+/* 2. BOX SHADOW DE DESTAQUE: Usando nosso Roxo de Destaque */
+    /* Você pode ajustar a cor e a opacidade de --hover-shadow-color 
+    box-shadow: 0 15px 30px var(--hover-shadow-color), 
+                0 5px 10px var(--card-shadow-color);*/
+
+}
+
+.service-card h3 {
+    margin-bottom: 1rem;
+    color: var(--secondary-color); 
+}
+
+/*
+    ================================================================================
+    ESTILO DA SEÇÃO PORTFÓLIO FIXA (QUADROS) - Classes .portfolio-grid-fixed, .portfolio-item-fixed
+    ================================================================================
+*/
+
+/* O contêiner principal da grade (5 colunas) */
+.portfolio-grid-fixed {
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); /* FORÇA 5 COLUNAS de largura igual */
+    gap: 10px; 
+    max-width: 1000px; /* Limita a largura do bloco de grade */
+    margin: 0 auto; /* Centraliza o bloco de grade horizontalmente */
+}
+
+/* O contêiner de cada item (o quadro) */
+.portfolio-item-fixed {
+    width: 100%; /* Ocupa 100% da largura da coluna */
+    height: 100px; /* Altura fixa do quadro (define o tamanho da miniatura) */
+    
+    overflow: hidden; /* Esconde qualquer parte da imagem que transborde */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transição para o hover */
+}
+
+/* A imagem dentro do quadro */
+.portfolio-item-fixed img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Recorta o excesso para preencher o quadro (Chave do visual de miniatura) */
+    display: block; 
+}
+
+/* Efeito Hover (Zoom) */
+.portfolio-item-fixed:hover {
+    transform: scale(1.1); /* Zoom no item inteiro */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Sombra mais visível no hover */
+    cursor: pointer;
+}
+
+/* Estilo para o botão "Ver Portfólio Completo" que fica após a grade */
+.portfolio-section .cta-button {
+    margin-top: 30px; /* Margem superior para afastar da grade de fotos (CORREÇÃO) */
+    display: inline-block; /* Garante que o botão se comporte corretamente */
+}
+
+/*
+    ================================================================================
+    ESTILO DA SEÇÃO 'CHAMADA FINAL PARA AÇÃO' (CallToAction) - Classes .cta-final
+    ================================================================================
+*/
+.cta-final {
+    background-color: var(--white-color); /* Fundo branco para a seção */
+    padding: 8rem 5%; /* Padding vertical grande */
+}
+
+/* Estilo para centralizar e limitar a largura do texto interno (Classe .section-content) */
+.cta-final .section-content {
+    max-width: 650px; /* Limita a largura do bloco para melhor leitura */
+    margin: 0 auto; /* Centraliza o bloco de texto e botão (CORREÇÃO) */
+    /* Remove a sobreposição garantindo que o texto e o botão tenham espaço */
+}
+
+/*
+    ================================================================================
+    ESTILO DO RODAPÉ (FOOTER) - Classe .footer
+    ================================================================================
+*/
+.footer {
+    background-color: var(--secondary-color); 
+    color: var(--white-color); 
+    text-align: center;
+    padding: 3rem 5%;
+}
+
+.footer p {
+    margin-top: 1rem;
+}
+
+/*
+    ================================================================================
+    MEDIA QUERIES (RESPONSIVIDADE) - Telas menores que 768px
+    ================================================================================
+*/
+/* Exemplo de Media Query para Smartwatch (larguras muito pequenas) */
+@media (max-width: 400px) {
+    /* Esconder links secundários na navegação, mantendo apenas o CTA */
+    .header .nav-links li:not(:last-child) { 
+        display: none;
+    }
+    /* Diminuir ainda mais o padding */
+    .section, .header {
+        padding: 1rem 5%;
+    }
+    /* Forçar 1 coluna no grid */
+    .portfolio-grid-fixed, .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Ajustes para o cabeçalho em telas pequenas */
+    .header {
+        flex-direction: column; 
+        padding: 1rem;
+    }
+    /* Ajustes para os links de navegação em telas pequenas */
+    .nav-links {
+        margin-top: 1rem;
+        flex-direction: column; 
+        gap: 0.5rem;
+    }
+    .nav-links li {
+        margin-left: 0;
+    }
+    /* Ajustes para o título principal em telas pequenas */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    /* Ajustes para a seção 'Sobre' em telas pequenas */
+    .about-content {
+        flex-direction: column; 
+    }
+
+    /* AJUSTE RESPONSIVO PARA O PORTFÓLIO: Em telas pequenas, use 3 colunas */
+    .portfolio-grid-fixed {
+        grid-template-columns: repeat(3, 1fr) !important; /* Força 3 colunas em vez de 5 */
+    }
+}

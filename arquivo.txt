@@ -1,0 +1,27 @@
+    ================================================================================
+    ESTILO DOS BOTÕES (CTA - Call to Action)
+    ================================================================================
+*/
+.cta-button {
+    background-color: var(--primary-color); 
+    color: var(--white-color); 
+    padding: 0.8rem 2rem; 
+    text-decoration: none; 
+    border-radius: 5px; 
+    font-weight: 600;
+    transition: background-color 0.3s; 
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-color); 
+}
+.cta-final {
+    padding: 8rem 5%; /* Aumenta o padding vertical para dar mais espaço */
+}
+
+/* Novo estilo para o conteúdo da seção (texto e botão) */
+.cta-final .section-content {
+    max-width: 600px; /* Limita a largura do texto para que ele não se estique demais */
+    margin: 0 auto; /* Centraliza o bloco de texto e botão */
+}
+/* ... (o resto do CSS está OK) ... */
