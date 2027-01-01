@@ -1,0 +1,50 @@
+name: Prévia no GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths: ['site-novo/**', '.github/workflows/previa.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: site-novo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site-novo/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - name: Ajustar a prévia
+        run: |
+          # Pede aos buscadores para não listar a prévia.
+          sed -i 's#</title>#</title><meta name="robots" content="noindex" />#' dist/index.html
+          # O GitHub Pages mostra 404.html ao recarregar uma página interna.
+          cp dist/index.html dist/404.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site-novo/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
