@@ -7,9 +7,21 @@ export const Inicio = () => (
   <>
     <section className="hero" id="inicio">
       <div className="hero-content">
-        <h1>DecoraGabrielle: Transformando Sonhos em Festas inesquecíveis!</h1>
+        <h1>Transformando sonhos em festas inesquecíveis</h1>
         <p>Realize a festa dos seus sonhos com criatividade, amor e carinho.</p>
-        <Link to="/orcamento" className="cta-button">SOLICITAR ORÇAMENTO</Link>
+        <div className="hero-botoes">
+          <Link to="/orcamento" className="cta-button">Solicitar orçamento</Link>
+          <Link to="/loja" className="cta-button contorno">Ver a loja</Link>
+        </div>
+      </div>
+      <div className="aro">
+        <img
+          src={arquivo('assets/hero.webp')}
+          alt="Arco dourado com tecido branco e balões rosé, montado pela Gabrielle"
+          width="900"
+          height="1065"
+          fetchPriority="high"
+        />
       </div>
     </section>
 
@@ -47,20 +59,20 @@ export const Inicio = () => (
     <section className="section portfolio-section" id="portfolio">
       <h2>Veja alguns de nossos projetos</h2>
       <div className="portfolio-grid-fixed">
-        {FOTOS.slice(0, 10).map((f) => (
+        {FOTOS.slice(0, 8).map((f) => (
           <Link to="/portfolio" className="portfolio-item-fixed" key={f.src}>
             <img src={f.src} alt={f.alt} loading="lazy" />
           </Link>
         ))}
       </div>
-      <Link to="/portfolio" className="cta-button">Ver Portfólio Completo</Link>
+      <Link to="/portfolio" className="cta-button">Ver portfólio completo</Link>
     </section>
 
     <section className="section cta-final">
-      <h2>Pronto para Sonhar Juntos?</h2>
+      <h2>Pronto para sonhar juntos?</h2>
       <div className="section-content">
         <p>Entre em contato hoje mesmo e vamos transformar sua festa em uma celebração memorável!</p>
-        <Link to="/orcamento" className="cta-button">SOLICITAR ORÇAMENTO</Link>
+        <Link to="/orcamento" className="cta-button">Solicitar orçamento</Link>
       </div>
     </section>
   </>
